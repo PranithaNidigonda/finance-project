@@ -1,20 +1,27 @@
+import { Suspense } from "react";
+import { requireUserPage } from "@/lib/auth";
 import { PageHeader } from "@/components/ui/PageHeader";
 import SystemStatus from "@/components/SystemStatus";
-import DesignPreview from "@/components/DesignPreview";
 
 export const metadata = { title: "Dashboard" };
 
 export default function DashboardPage() {
   return (
+    <Suspense fallback={<p className="text-sm text-slate-500" role="status">Loading your dashboard...</p>}>
+      <DashboardContent />
+    </Suspense>
+  );
+}
+
+async function DashboardContent() {
+  const user = await requireUserPage();
+  return (
     <>
       <PageHeader
-        title="Dashboard"
-        description="Phase 0 foundation. Financial widgets arrive in Phase 5."
+        title={`Welcome, ${user.name.split(" ")[0]}`}
+        description="Your financial widgets arrive in Phase 5."
       />
-      <div className="space-y-6">
-        <SystemStatus />
-        <DesignPreview />
-      </div>
+      <SystemStatus />
     </>
   );
 }

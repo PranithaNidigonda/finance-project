@@ -1,10 +1,11 @@
+
 "use client";
 
 import { useState } from "react";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 
-export default function AppShell({ children }) {
+export default function AppShell({ children, user }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -29,7 +30,7 @@ export default function AppShell({ children }) {
       )}
 
       <div className="md:pl-64">
-        <Topbar onMenuClick={() => setMenuOpen(true)} />
+        <Topbar onMenuClick={() => setMenuOpen(true)} user={user} />
         <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">{children}</main>
       </div>
     </div>
