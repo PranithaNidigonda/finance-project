@@ -1,13 +1,12 @@
 
 import {
   LayoutDashboard, Landmark, ArrowLeftRight, Tags, Wallet, Scale,
-  BarChart3, Bot, TrendingDown, Coins, ShieldCheck, User,
+  BarChart3, Bot, TrendingDown, Coins, ShieldCheck, User, FileCheck,
 } from "lucide-react";
 
 export const NAV_ITEMS = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, ready: true },
   { label: "Profile", href: "/profile", icon: User, ready: true },
-  { label: "Accounts", href: "/accounts", icon: Landmark, ready: false, phase: 2 },
   { label: "Transactions", href: "/transactions", icon: ArrowLeftRight, ready: false, phase: 3 },
   { label: "Categories", href: "/categories", icon: Tags, ready: false, phase: 4 },
   { label: "Income", href: "/income", icon: Wallet, ready: false, phase: 5 },
@@ -17,4 +16,6 @@ export const NAV_ITEMS = [
   { label: "Debt Planner", href: "/debt", icon: TrendingDown, ready: false, phase: 10 },
   { label: "Markets", href: "/market", icon: Coins, ready: false, phase: 11 },
   { label: "Privacy", href: "/privacy", icon: ShieldCheck, ready: false, phase: 13 },
+  { label: "Accounts", href: "/accounts", icon: Landmark, ready: true },
+  { label: "Consents", href: "/consents", icon: FileCheck, ready: true },
 ];
