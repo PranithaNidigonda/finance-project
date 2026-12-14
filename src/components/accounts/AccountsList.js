@@ -129,7 +129,7 @@ export default function AccountsList({ accounts, totalPaise, defaultHolder }) {
       <Modal open={Boolean(removeTarget)} onClose={() => setRemoveTarget(null)} title="Remove this account?">
         <p className="mb-4 text-sm text-slate-600">
           {removeTarget?.bankName} (••••{removeTarget?.last4}) will be deleted from your records. This
-          can't be undone.
+          cannot be undone.
         </p>
         {error && <p role="alert" className="mb-3 text-sm text-red-600">{error}</p>}
         <div className="flex justify-end gap-2">

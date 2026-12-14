@@ -1,10 +1,4 @@
-export async function sendJson(url, body, method = "POST") {
-  const res = await fetch(url, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-
+async function handle(res) {
   let data = null;
   try {
     data = await res.json();
@@ -17,4 +11,22 @@ export async function sendJson(url, body, method = "POST") {
     throw err;
   }
   return data;
+}
+
+export async function sendJson(url, body, method = "POST") {
+  return handle(
+    await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  );
+}
+
+export async function sendForm(url, formData) {
+  return handle(await fetch(url, { method: "POST", body: formData }));
+}
+
+export async function getJson(url, { signal } = {}) {
+  return handle(await fetch(url, { cache: "no-store", signal }));
 }

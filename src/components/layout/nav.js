@@ -7,7 +7,7 @@ import {
 export const NAV_ITEMS = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, ready: true },
   { label: "Profile", href: "/profile", icon: User, ready: true },
-  { label: "Transactions", href: "/transactions", icon: ArrowLeftRight, ready: false, phase: 3 },
+  { label: "Transactions", href: "/transactions", icon: ArrowLeftRight, ready: true },
   { label: "Categories", href: "/categories", icon: Tags, ready: false, phase: 4 },
   { label: "Income", href: "/income", icon: Wallet, ready: false, phase: 5 },
   { label: "Net Worth", href: "/wealth", icon: Scale, ready: false, phase: 6 },

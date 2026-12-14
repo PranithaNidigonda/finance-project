@@ -3,6 +3,7 @@ import { Consent } from "@/modules/consents/consent.model";
 import { expireStale } from "@/modules/consents/service";
 import { sumPaise } from "@/lib/money";
 import { ApiError } from "@/lib/errors";
+import { purgeAccountData } from "@/modules/transactions/service";
 
 const iso = (d) => (d ? new Date(d).toISOString() : null);
 
@@ -104,5 +105,6 @@ export async function removeAccount(userId, accountId) {
   if (account.status === "ACTIVE" && account.source !== "manual") {
     throw new ApiError(409, "Revoke the consent for this account before removing it.");
   }
+  await purgeAccountData(userId, account._id);
   await account.deleteOne();
 }
