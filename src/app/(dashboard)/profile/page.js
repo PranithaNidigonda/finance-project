@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
 
 export const metadata = { title: "Profile" };
+export const instant = false;
 
 export default function ProfilePage() {
   return (

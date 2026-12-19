@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import SystemStatus from "@/components/SystemStatus";
 
 export const metadata = { title: "Dashboard" };
+export const instant = false;
 
 export default function DashboardPage() {
   return (

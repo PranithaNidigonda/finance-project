@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
-import { Transaction } from "./transaction.model";
+import { loadUserRules, categorizeFields } from "@/modules/categorization/service";
+import { Transaction } from "./transactionmodel";
 import { BankAccount } from "@/modules/accounts/account.model";
 import { ImportJob } from "@/modules/ingestion/importJob.model";
 import { assignDedupeHashes } from "./dedupe";
@@ -13,8 +14,8 @@ const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export function serializeTransaction(t, labels = {}) {
   return {
     id: String(t._id),
-    accountId: String(t.accountId),
-    accountLabel: labels[String(t.accountId)] ?? "Removed account",
+    accountId: t.accountId ? String(t.accountId) : null,
+    accountLabel: t.accountId ? labels[String(t.accountId)] ?? "Removed account" : "Cash",
     date: t.date.toISOString().slice(0, 10),
     amountPaise: t.amountPaise,
     direction: t.direction,
@@ -24,6 +25,9 @@ export function serializeTransaction(t, labels = {}) {
     balanceAfterPaise: t.balanceAfterPaise ?? null,
     source: t.source,
     isInternalTransfer: Boolean(t.isInternalTransfer),
+    category: t.category ?? "uncategorized",
+    categorySource: t.categorySource ?? "none",
+    merchant: t.merchant ?? null,
   };
 }
 
@@ -56,7 +60,10 @@ export async function insertNewTransactions({ userId, accountId, source, importJ
         .lean()
     ).map((d) => d.dedupeHash)
   );
-  const fresh = hashed.filter((t) => !existing.has(t.dedupeHash));
+  const rules = await loadUserRules(userId);
+  const fresh = hashed
+    .filter((t) => !existing.has(t.dedupeHash))
+    .map((t) => ({ ...t, ...categorizeFields(t, rules) }));
 
   let inserted = 0;
   if (fresh.length) {
@@ -96,6 +103,7 @@ export async function insertNewTransactions({ userId, accountId, source, importJ
 export async function detectInternalTransfers(userId, minDate, maxDate) {
   const txns = await Transaction.find({
     userId,
+    source: { $ne: "cash" },
     isInternalTransfer: { $ne: true },
     transferLocked: { $ne: true },
     date: { $gte: new Date(minDate.getTime() - 2 * DAY_MS), $lte: new Date(maxDate.getTime() + 2 * DAY_MS) },
@@ -161,6 +169,8 @@ export async function listTransactions(userId, q) {
   if (q.accountId) filter.accountId = oid(q.accountId);
   if (q.direction) filter.direction = q.direction;
   if (q.source) filter.source = q.source;
+    if (q.category === "uncategorized") filter.category = { $in: ["uncategorized", null] };
+  else if (q.category) filter.category = q.category;
   if (q.transfers === "exclude") filter.isInternalTransfer = { $ne: true };
   if (q.transfers === "only") filter.isInternalTransfer = true;
   if (q.q) filter.narration = { $regex: escapeRegex(q.q), $options: "i" };

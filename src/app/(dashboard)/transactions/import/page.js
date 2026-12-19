@@ -8,6 +8,7 @@ import ImportWizard from "@/components/import/ImportWizard";
 import RecentImports from "@/components/import/RecentImports";
 
 export const metadata = { title: "Import statement" };
+export const instant = false;
 
 export default async function ImportPage() {
   const user = await requireUserPage();

@@ -2,13 +2,15 @@
 import {
   LayoutDashboard, Landmark, ArrowLeftRight, Tags, Wallet, Scale,
   BarChart3, Bot, TrendingDown, Coins, ShieldCheck, User, FileCheck,
+  Store,
 } from "lucide-react";
 
 export const NAV_ITEMS = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, ready: true },
   { label: "Profile", href: "/profile", icon: User, ready: true },
   { label: "Transactions", href: "/transactions", icon: ArrowLeftRight, ready: true },
-  { label: "Categories", href: "/categories", icon: Tags, ready: false, phase: 4 },
+  { label: "Categories", href: "/categories", icon: Tags, ready: true },
+  { label: "Merchants", href: "/merchants", icon: Store, ready: true },
   { label: "Income", href: "/income", icon: Wallet, ready: false, phase: 5 },
   { label: "Net Worth", href: "/wealth", icon: Scale, ready: false, phase: 6 },
   { label: "Analytics", href: "/analytics", icon: BarChart3, ready: false, phase: 7 },
