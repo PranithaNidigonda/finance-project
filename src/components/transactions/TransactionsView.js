@@ -44,8 +44,8 @@ function Labeled({ label, children }) {
   );
 }
 
-export default function TransactionsView({ accounts, categories, hasDemoAccounts }) {
-  const [filters, setFilters] = useState(DEFAULTS);
+export default function TransactionsView({ accounts, categories, hasDemoAccounts, initialCategory = "" }) {
+const [filters, setFilters] = useState(() => ({ ...DEFAULTS, category: initialCategory }));
   const [qInput, setQInput] = useState("");
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);

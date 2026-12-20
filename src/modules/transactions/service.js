@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { loadUserRules, categorizeFields } from "@/modules/categorization/service";
-import { Transaction } from "./transactionmodel";
+import { Transaction } from "./transaction.model";
 import { BankAccount } from "@/modules/accounts/account.model";
 import { ImportJob } from "@/modules/ingestion/importJob.model";
 import { assignDedupeHashes } from "./dedupe";

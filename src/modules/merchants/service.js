@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { Transaction } from "@/modules/transactions/transactionmodel";
+import { Transaction } from "@/modules/transactions/transaction.model";
 import { listCategories } from "@/modules/categorization/service";
 
 const pct = (part, whole) => (whole > 0 ? Math.round((part * 100) / whole) : 0);

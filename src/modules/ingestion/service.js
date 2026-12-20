@@ -1,6 +1,6 @@
 import { BankAccount } from "@/modules/accounts/account.model";
 import { Consent } from "@/modules/consents/consent.model";
-import { Transaction } from "@/modules/transactions/transactionmodel";
+import { Transaction } from "@/modules/transactions/transaction.model";
 import {
   insertNewTransactions,
   detectInternalTransfers,

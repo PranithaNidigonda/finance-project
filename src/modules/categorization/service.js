@@ -1,4 +1,4 @@
-import { Transaction } from "@/modules/transactions/transactionmodel";
+import { Transaction } from "@/modules/transactions/transaction.model";
 import { Category } from "./category.model";
 import { CategoryRule } from "./rule.model";
 import { categorize, DEFAULT_CATEGORIES, DEFAULT_KEYS } from "./engine";

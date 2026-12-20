@@ -7,14 +7,17 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import TransactionsView from "@/components/transactions/TransactionsView";
 
 export const metadata = { title: "Transactions" };
-export const instant = false;
 
-export default async function TransactionsPage() {
+export default async function TransactionsPage({ searchParams }) {
   const user = await requireUserPage();
+  const sp = await searchParams;
   const [accounts, categories] = await Promise.all([
     getAccountOptions(user._id),
     listCategories(user._id),
   ]);
+
+  const requested = typeof sp?.category === "string" ? sp.category.slice(0, 60) : "";
+  const initialCategory = categories.some((c) => c.key === requested) ? requested : "";
 
   return (
     <>
@@ -30,6 +33,7 @@ export default async function TransactionsPage() {
       <TransactionsView
         accounts={accounts}
         categories={categories}
+        initialCategory={initialCategory}
         hasDemoAccounts={accounts.some((a) => a.source === "demo" && a.status === "ACTIVE")}
       />
     </>

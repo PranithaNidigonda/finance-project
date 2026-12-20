@@ -1,4 +1,4 @@
-import argon2 from "argon2";
+import { Algorithm, hash, verify } from "@node-rs/argon2";
 import { User } from "./user.model";
 import { Session } from "./session.model";
 import { ApiError } from "@/lib/errors";
@@ -7,12 +7,18 @@ export const MAX_FAILED_LOGINS = 5;
 export const LOCK_MINUTES = 15;
 
 // argon2id with OWASP-recommended minimum parameters.
-const HASH_OPTIONS = { type: argon2.argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 };
+const HASH_OPTIONS = {
+  algorithm: Algorithm.Argon2id,
+  memoryCost: 19456,
+  timeCost: 2,
+  parallelism: 1,
+  outputLen: 32,
+};
 
 // Used to keep response time similar when the email doesn't exist.
 let dummyHashPromise;
 function getDummyHash() {
-  dummyHashPromise ||= argon2.hash("timing-equalizer-password", HASH_OPTIONS);
+  dummyHashPromise ||= hash("timing-equalizer-password", HASH_OPTIONS);
   return dummyHashPromise;
 }
 
@@ -28,7 +34,7 @@ export async function registerUser({ name, email, password }) {
 
   if (await User.exists({ email })) throw taken;
 
-  const passwordHash = await argon2.hash(password, HASH_OPTIONS);
+  const passwordHash = await hash(password, HASH_OPTIONS);
   try {
     return await User.create({ name, email, passwordHash });
   } catch (err) {
@@ -45,7 +51,7 @@ export async function authenticate({ email, password }) {
   const user = await User.findOne({ email }).select("+passwordHash");
 
   if (!user) {
-    await argon2.verify(await getDummyHash(), password).catch(() => {});
+    await verify(await getDummyHash(), password).catch(() => {});
     return { ok: false, reason: "unknown" };
   }
 
@@ -53,7 +59,7 @@ export async function authenticate({ email, password }) {
     return { ok: false, reason: "locked", user };
   }
 
-  const valid = await argon2.verify(user.passwordHash, password).catch(() => false);
+  const valid = await verify(user.passwordHash, password).catch(() => false);
 
   if (!valid) {
     const updated = await User.findByIdAndUpdate(
@@ -83,10 +89,10 @@ export async function changePassword({ userId, currentPassword, newPassword, kee
   const user = await User.findById(userId).select("+passwordHash");
   if (!user) throw new ApiError(404, "Account not found.");
 
-  const valid = await argon2.verify(user.passwordHash, currentPassword).catch(() => false);
+  const valid = await verify(user.passwordHash, currentPassword).catch(() => false);
   if (!valid) return false;
 
-  const passwordHash = await argon2.hash(newPassword, HASH_OPTIONS);
+  const passwordHash = await hash(newPassword, HASH_OPTIONS);
   await User.updateOne({ _id: userId }, { $set: { passwordHash, passwordChangedAt: new Date() } });
   await Session.deleteMany({ userId, _id: { $ne: keepSessionId } });
   return true;

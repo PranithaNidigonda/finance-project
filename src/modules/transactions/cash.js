@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { Transaction } from "./transactionmodel";
+import { Transaction } from "./transaction.model";
 import { serializeTransaction } from "./service";
 import { ApiError } from "@/lib/errors";
 import { assertCategoryKey, loadUserRules, categorizeFields } from "@/modules/categorization/service";
